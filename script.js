@@ -16,23 +16,23 @@ let dialogMode = 'checkout';
 const CATALOG = new Map();
 
 /* ------------------------------------------------------------
-   Data rank
+   Data rank sesuai kondisi server
    ------------------------------------------------------------ */
 
 const RANKS = [
-  { name: 'Nova', price: 'Rp 10.000', tier: 'core', benefits: ['Title Exclusive: <strong>🌑 Nova</strong>', '/kit nova', '+2 Hati', 'Ability: Speed I', '11 /sethome', 'Daily Reward Tier 2'] },
-  { name: 'Lunar', price: 'Rp 25.000', tier: 'core', benefits: ['Title Exclusive: <strong>🌙 Lunar</strong>', '/kit lunar', '+5 Hati', 'Ability: Speed II', '12 /sethome', 'Sell Bonus: <strong>+20%</strong>', 'Skill Multiplier: <strong>+20%</strong>', 'Player Warp ×2', 'Daily Reward Tier 2'] },
-  { name: 'Astra', price: 'Rp 35.000', tier: 'core', benefits: ['Title Exclusive: <strong>🌠 Astra</strong>', '/kit astra', '+7 Hati', 'Ability: Speed II / Jump Boost I', '15 /sethome', 'Sell Bonus: <strong>+30%</strong>', 'Skill Multiplier: <strong>+30%</strong>', 'Fly v1 ✈️', 'Player Warp ×2', 'Daily Reward Tier 2'] },
-  { name: 'Solar', price: 'Rp 50.000', tier: 'core', benefits: ['Title Exclusive: <strong>☀️ Solar</strong>', '/kit solar', '+10 Hati', 'Ability: Speed II / Jump Boost II', '20 /sethome', 'Sell Bonus: <strong>+40%</strong>', 'Skill Multiplier: <strong>+40%</strong>', 'Fly v1 ✈️', 'Player Warp ×5', 'Daily Reward Tier 2'] },
-  { name: 'Athena', price: 'Rp 75.000', tier: 'core', benefits: ['Title Exclusive: <strong>🛡️ Athena</strong>', '/kit athena', '+15 Hati', 'Ability: Speed III / Jump Boost II', '25 /sethome', 'Sell Bonus: <strong>+40%</strong>', 'Skill Multiplier: <strong>+40%</strong>', 'Fly v1 ✈️', 'Portable: /enderchest, /workbench', 'Player Warp ×5', 'Daily Reward Tier 2'] },
-  { name: 'Stellar', price: 'Rp 100.000', tier: 'core', benefits: ['Title Exclusive: <strong>⭐ Stellar</strong>', '/kit stellar', '+20 Hati', 'Ability: Speed II / Jump Boost II', '30 /sethome', 'Sell Bonus: <strong>+50%</strong>', 'Skill Multiplier: <strong>+50%</strong>', 'Skill: 🔥 Inferno', '3 Slot Backpack', 'Portable: /enderchest, /workbench, /anvil', 'Fly v2 ✈️', 'Player Warp ×5', 'Daily Reward Tier 2'] },
-  { name: 'Nexus', price: 'Rp 150.000', tier: 'core', benefits: ['Title Exclusive: <strong>🔗 Nexus</strong>', '/kit nexus', '+25 Hati', 'Ability: Speed III / Jump Boost II', '35 /sethome', 'Sell Bonus: <strong>+50%</strong>', 'Skill Multiplier: <strong>+50%</strong>', 'Skill: 🔥 Inferno', '5 Slot Backpack', 'Portable: /enderchest, /workbench, /anvil, /stonecutter', 'Special Command: /feed', 'Fly v2 ✈️', 'Player Warp ×5', 'Daily Reward Tier 2'] },
-  { name: 'Nebula', price: 'Rp 200.000', tier: 'core', benefits: ['Title Exclusive: <strong>🌌 Nebula</strong>', '/kit nebula', '+30 Hati', 'Ability: Speed III / Jump Boost III', '40 /sethome', 'Sell Bonus: <strong>+60%</strong>', 'Skill Multiplier: <strong>+60%</strong>', 'Skill: 🔥 Inferno, 📏 Size Shift', '8 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal', 'Fly v2 ✈️', 'Player Warp ×5', 'Daily Reward Tier 2'] },
-  { name: 'Gargantua', price: 'Rp 250.000', tier: 'core', benefits: ['Title Exclusive: <strong>🕳️ Gargantua</strong>', '/kit gargantua', '+35 Hati', 'Ability: Speed III / Jump Boost III / Night Vision', '45 /sethome', 'Sell Bonus: <strong>+65%</strong>', 'Skill Multiplier: <strong>+65%</strong>', 'Skill: 🔥 Inferno, 📏 Size Shift', '10 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal', 'Fly v3 ✈️', 'Player Warp ×5', 'Daily Reward Tier 3'] },
-  { name: 'Cosmic', price: 'Rp 300.000', tier: 'peak', benefits: ['Title Exclusive: <strong>✨ Cosmic</strong>', '/kit cosmic', '+40 Hati', 'Ability: Speed III / Jump Boost III / Night Vision / Haste I', '50 /sethome', 'Sell Bonus: <strong>+70%</strong>', 'Skill Multiplier: <strong>+70%</strong>', 'Skill: 🔥 Inferno, 📏 Size Shift, 🩸 Lifesteal', '15 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal, /ptime', 'Fly v3 ✈️', 'Player Warp ×10', 'Daily Reward Tier 3'] },
-  { name: 'Celestial', price: 'Rp 400.000', tier: 'peak', benefits: ['Title Exclusive: <strong>🌟 Celestial</strong>', '/kit celestial', '+50 Hati', 'Ability: Speed III / Jump Boost III / Haste II / Night Vision', '90 /sethome', 'Sell Bonus: <strong>+80%</strong>', 'Skill Multiplier: <strong>+80%</strong>', 'Skill: 🔥 Inferno, 📏 Size Shift, 🩸 Lifesteal, ⚡ Lightning Punch', '<strong>Bebas Pilih 1 Partikel</strong> ✨', '<strong>Claim 1 Kit Bebas</strong> (one time claim)', '20 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal, /ptime, /pweather, /nick, /repair', 'Fly v3 ✈️', 'Player Warp ×10', 'Daily Reward Tier 3'] },
-  { name: 'Quasar', price: 'Rp 600.000', tier: 'peak', benefits: ['Title Exclusive: <strong>💫 Quasar</strong>', '/kit quasar', '+60 Hati', 'Ability: Speed III / Jump Boost III / Haste II / Strength I / Night Vision', '90 /sethome', 'Sell Bonus: <strong>+90%</strong>', 'Skill Multiplier: <strong>+90%</strong>', 'Skill: 🔥 Inferno, 📏 Size Shift, 🩸 Lifesteal, ⚡ Lightning Punch', '<strong>Bebas Pilih 2 Partikel</strong> ✨', '<strong>Claim 1 Kit Bebas</strong> (one time claim)', '30 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal, /ptime, /pweather, /nick, /repair, /glow, /colorpicker, emojipicker', 'Fly v3 ✈️', 'Player Warp ×10', 'Daily Reward Tier 4'] },
-  { name: 'Empyrean', price: 'Rp 800.000', tier: 'peak', inverted: true, benefits: ['Title Exclusive: <strong>👑 Empyrean</strong>', '/kit empyrean', '+70 Hati', 'Ability: Speed III / Jump Boost III / Haste II / Strength II / Night Vision', '90 /sethome', 'Sell Bonus: <strong>+120%</strong>', 'Skill Multiplier: <strong>+120%</strong>', 'Skill: 🔥 Inferno, 📏 Size Shift, 🩸 Lifesteal, ⚡ Lightning Punch', '<strong>Bebas Pilih 3 Partikel</strong> ✨', '<strong>Claim 1 Kit Bebas</strong> (one time claim)', '50 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal, /ptime, /pweather, /nick, /repair, /glow, /colorpicker, emojipicker', 'Fly v3 ✈️', 'Player Warp ×10', 'Daily Reward Tier 4'] }
+  { name: 'Nova', price: 'Rp 8.000', originalPrice: 'Rp 10.000', tier: 'core', benefits: ['Title Exclusive: <strong>Nova</strong>', '/kit nova', '+2 Hati', 'Ability: Speed I', '11 /sethome', 'Daily Reward Tier 2'] },
+  { name: 'Lunar', price: 'Rp 20.000', originalPrice: 'Rp 25.000', tier: 'core', benefits: ['Title Exclusive: <strong>Lunar</strong>', '/kit lunar', '+5 Hati', 'Ability: Speed II', '12 /sethome', 'Sell Bonus: <strong>+15%</strong>', 'Skill Multiplier: <strong>+15%</strong>', 'Player Warp ×2', 'Daily Reward Tier 2'] },
+  { name: 'Astra', price: 'Rp 28.000', originalPrice: 'Rp 35.000', tier: 'core', benefits: ['Title Exclusive: <strong>Astra</strong>', '/kit astra', '+7 Hati', 'Ability: Speed II / Jump Boost I', '15 /sethome', 'Sell Bonus: <strong>+20%</strong>', 'Skill Multiplier: <strong>+20%</strong>', 'Fly v1', 'Player Warp ×2', 'Daily Reward Tier 2'] },
+  { name: 'Solar', price: 'Rp 40.000', originalPrice: 'Rp 50.000', tier: 'core', benefits: ['Title Exclusive: <strong>Solar</strong>', '/kit solar', '+10 Hati', 'Ability: Speed II / Jump Boost II', '20 /sethome', 'Sell Bonus: <strong>+25%</strong>', 'Skill Multiplier: <strong>+25%</strong>', 'Fly v1', 'Player Warp ×5', 'Daily Reward Tier 2'] },
+  { name: 'Athena', price: 'Rp 60.000', originalPrice: 'Rp 75.000', tier: 'core', benefits: ['Title Exclusive: <strong>Athena</strong>', '/kit athena', '+15 Hati', 'Ability: Speed III / Jump Boost II', '25 /sethome', 'Sell Bonus: <strong>+25%</strong>', 'Skill Multiplier: <strong>+25%</strong>', 'Fly v1', 'Portable: /enderchest, /workbench', 'Player Warp ×5', 'Daily Reward Tier 2'] },
+  { name: 'Stellar', price: 'Rp 80.000', originalPrice: 'Rp 100.000', tier: 'core', benefits: ['Title Exclusive: <strong>Stellar</strong>', '/kit stellar', '+20 Hati', 'Ability: Speed II / Jump Boost II', '30 /sethome', 'Sell Bonus: <strong>+35%</strong>', 'Skill Multiplier: <strong>+30%</strong>', 'Skill: Inferno', '3 Slot Backpack', 'Portable: /enderchest, /workbench, /anvil', 'Fly v2', 'Player Warp ×5', 'Daily Reward Tier 2'] },
+  { name: 'Nexus', price: 'Rp 120.000', originalPrice: 'Rp 150.000', tier: 'core', benefits: ['Title Exclusive: <strong>Nexus</strong>', '/kit nexus', '+25 Hati', 'Ability: Speed III / Jump Boost II', '35 /sethome', 'Sell Bonus: <strong>+35%</strong>', 'Skill Multiplier: <strong>+30%</strong>', 'Skill: Inferno', '5 Slot Backpack', 'Portable: /enderchest, /workbench, /anvil, /stonecutter', 'Special Command: /feed', 'Fly v2', 'Player Warp ×5', 'Daily Reward Tier 2'] },
+  { name: 'Nebula', price: 'Rp 160.000', originalPrice: 'Rp 200.000', tier: 'core', benefits: ['Title Exclusive: <strong>Nebula</strong>', '/kit nebula', '+30 Hati', 'Ability: Speed III / Jump Boost III', '40 /sethome', 'Sell Bonus: <strong>+45%</strong>', 'Skill Multiplier: <strong>+35%</strong>', 'Skill: Inferno, Size Shift', '10 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal', 'Fly v2', 'Player Warp ×5', 'Daily Reward Tier 2'] },
+  { name: 'Gargantua', price: 'Rp 200.000', originalPrice: 'Rp 250.000', tier: 'core', benefits: ['Title Exclusive: <strong>Gargantua</strong>', '/kit gargantua', '+35 Hati', 'Ability: Speed III / Jump Boost III / Night Vision', '45 /sethome', 'Sell Bonus: <strong>+50%</strong>', 'Skill Multiplier: <strong>+40%</strong>', 'Skill: Inferno, Size Shift', '10 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal', 'Fly v3', 'Player Warp ×5', 'Daily Reward Tier 3'] },
+  { name: 'Cosmic', price: 'Rp 240.000', originalPrice: 'Rp 300.000', tier: 'peak', benefits: ['Title Exclusive: <strong>Cosmic</strong>', '/kit cosmic', '+40 Hati', 'Ability: Speed III / Jump Boost III / Night Vision / Haste I', '50 /sethome', 'Sell Bonus: <strong>+55%</strong>', 'Skill Multiplier: <strong>+45%</strong>', 'Skill: Inferno, Size Shift, Lifesteal', '<strong>Bebas Pilih 1 Aura</strong>', '15 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal, /ptime', 'Fly v3', 'Player Warp ×10', 'Daily Reward Tier 3'] },
+  { name: 'Celestial', price: 'Rp 320.000', originalPrice: 'Rp 400.000', tier: 'peak', benefits: ['Title Exclusive: <strong>Celestial</strong>', '/kit celestial', '+50 Hati', 'Ability: Speed III / Jump Boost III / Haste II / Night Vision', '90 /sethome', 'Sell Bonus: <strong>+65%</strong>', 'Skill Multiplier: <strong>+50%</strong>', 'Skill: Inferno, Size Shift, Lifesteal, Lightning Punch', '<strong>Bebas Pilih 2 Aura</strong>', '<strong>Claim 1 Kit Bebas</strong> (one time claim)', '20 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal, /ptime, /pweather, /nick, /repair', 'Fly v3', 'Player Warp ×10', 'Daily Reward Tier 3'] },
+  { name: 'Quasar', price: 'Rp 480.000', originalPrice: 'Rp 600.000', tier: 'peak', benefits: ['Title Exclusive: <strong>Quasar</strong>', '/kit quasar', '+60 Hati', 'Ability: Speed III / Jump Boost III / Haste II / Strength I / Night Vision', '90 /sethome', 'Sell Bonus: <strong>+80%</strong>', 'Skill Multiplier: <strong>+60%</strong>', 'Skill: Inferno, Size Shift, Lifesteal, Lightning Punch', '<strong>Bebas Pilih 3 Aura</strong>', '<strong>Claim 1 Kit Bebas</strong> (one time claim)', '30 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal, /ptime, /pweather, /nick, /repair, /glow, /colorpicker, /emojipicker', 'Fly v3', 'Player Warp ×10', 'Daily Reward Tier 4'] },
+  { name: 'Empyrean', price: 'Rp 640.000', originalPrice: 'Rp 800.000', tier: 'peak', inverted: true, benefits: ['Title Exclusive: <strong>Empyrean</strong>', '/kit empyrean', '+70 Hati', 'Ability: Speed III / Jump Boost III / Haste II / Strength II / Night Vision', '90 /sethome', 'Sell Bonus: <strong>+90%</strong>', 'Skill Multiplier: <strong>+75%</strong>', 'Skill: Inferno, Size Shift, Lifesteal, Lightning Punch', '<strong>Bebas Pilih 4 Aura</strong>', '<strong>Claim 1 Kit Bebas</strong> (one time claim)', '50 Slot Backpack', 'Portable: /stonecutter, /enderchest, /anvil, /workbench, /grindstone', 'Special Command: /feed, /heal, /ptime, /pweather, /nick, /repair, /glow, /colorpicker, /emojipicker', 'Fly v3', 'Player Warp ×10', 'Daily Reward Tier 4'] }
 ];
 
 /* ------------------------------------------------------------
@@ -40,25 +40,25 @@ const RANKS = [
    ------------------------------------------------------------ */
 
 const ABILITIES = [
-  { id: 'ability-haste', name: '⚡ Haste', wa: 'Haste', price: 'Rp 10.000', note: '/Level', desc: 'Kecepatan menambang naik. Makin tinggi level, makin cepat.' },
-  { id: 'ability-resistance', name: '🛡️ Resistance', wa: 'Resistance', price: 'Rp 25.000', note: '/Level · Maks Lv 3', desc: 'Mengurangi damage yang diterima. Cocok untuk pemain tank.' },
-  { id: 'ability-strength', name: '⚔️ Strength', wa: 'Strength', price: 'Rp 20.000', note: '/Level · Maks Lv 3', desc: 'Menambah damage serangan jarak dekat.' },
-  { id: 'ability-speed', name: '🏃 Speed', wa: 'Speed', price: 'Rp 5.000', note: '/Level', desc: 'Bergerak lebih cepat. Berguna untuk mengejar atau kabur.' },
-  { id: 'ability-jump', name: '🐇 Jump Boost', wa: 'Jump Boost', price: 'Rp 5.000', note: '/Level', desc: 'Lompat lebih tinggi. Membantu melewati terrain sulit.' },
-  { id: 'ability-fire', name: '🔥 Fire Resistance', wa: 'Fire Resistance', price: 'Rp 10.000', note: 'Flat', desc: 'Kebal api dan lava. Permanen, tanpa potion.' },
-  { id: 'ability-water', name: '🌊 Water Breathing', wa: 'Water Breathing', price: 'Rp 10.000', note: 'Flat', desc: 'Bisa bernapas tanpa batas di dalam air.' },
-  { id: 'ability-night', name: '🌙 Night Vision', wa: 'Night Vision', price: 'Rp 10.000', note: 'Flat', desc: 'Melihat jelas di kegelapan tanpa torch.' },
-  { id: 'ability-hp', name: '❤️ Tambah HP', wa: 'Tambah HP', price: 'Rp 2.500', note: '/2 HP', desc: 'Menambah 2 HP (1 hati) permanen di luar bawaan rank. Bisa dibeli berkali-kali.' }
+  { id: 'ability-haste', name: 'Haste', wa: 'Haste', price: 'Rp 10.000 / level', unitPrice: 10000, maxQty: 3, qty: true, kind: 'ability', note: 'Maks 3', desc: 'Kecepatan menambang naik. Makin tinggi level, makin cepat.' },
+  { id: 'ability-resistance', name: 'Resistance', wa: 'Resistance', price: 'Rp 25.000 / level', unitPrice: 25000, maxQty: 3, qty: true, kind: 'ability', note: 'Maks 3', desc: 'Mengurangi damage yang diterima. Cocok untuk pemain tank.' },
+  { id: 'ability-strength', name: 'Strength', wa: 'Strength', price: 'Rp 20.000 / level', unitPrice: 20000, maxQty: 3, qty: true, kind: 'ability', note: 'Maks 3', desc: 'Menambah damage serangan jarak dekat.' },
+  { id: 'ability-speed', name: 'Speed', wa: 'Speed', price: 'Rp 5.000 / level', unitPrice: 5000, maxQty: 20, qty: true, kind: 'ability', note: 'Maks 20', desc: 'Bergerak lebih cepat. Berguna untuk mengejar atau kabur.' },
+  { id: 'ability-jump', name: 'Jump Boost', wa: 'Jump Boost', price: 'Rp 5.000 / level', unitPrice: 5000, maxQty: 20, qty: true, kind: 'ability', note: 'Maks 20', desc: 'Lompat lebih tinggi. Membantu melewati terrain sulit.' },
+  { id: 'ability-fire', name: 'Fire Resistance', wa: 'Fire Resistance', price: 'Rp 10.000', unitPrice: 10000, maxQty: 1, qty: true, kind: 'ability', note: 'Flat · Maks 1', desc: 'Kebal api dan lava. Permanen, tanpa potion.' },
+  { id: 'ability-water', name: 'Water Breathing', wa: 'Water Breathing', price: 'Rp 10.000', unitPrice: 10000, maxQty: 1, qty: true, kind: 'ability', note: 'Flat · Maks 1', desc: 'Bisa bernapas tanpa batas di dalam air.' },
+  { id: 'ability-night', name: 'Night Vision', wa: 'Night Vision', price: 'Rp 10.000', unitPrice: 10000, maxQty: 1, qty: true, kind: 'ability', note: 'Flat · Maks 1', desc: 'Melihat jelas di kegelapan tanpa torch.' },
+  { id: 'ability-hp', name: 'Tambah HP', wa: 'Tambah HP', price: 'Rp 2.500 / level', unitPrice: 2500, maxQty: 100, qty: true, kind: 'ability', note: '2 HP per level · Maks 100', desc: 'Menambah 2 HP (1 hati) permanen per level di luar bawaan rank. Bisa dibeli berkali-kali.' }
 ];
 
 const KITS = [
-  { id: 'kit-basic', name: '🟢 Basic Kit', wa: 'Basic Kit', price: 'Rp 20.000', enc: 'Full Vanilla Enchant', items: ['Full Enchant Vanilla Iron Tool & Armor', 'Full Enchant Shield', '5 Golden Apple', '64 Experience Bottle', '64 Steak'] },
-  { id: 'kit-epic', name: '🟡 Epic Kit', wa: 'Epic Kit', price: 'Rp 30.000', enc: 'Full Vanilla Enchant', items: ['Full Enchant Vanilla Diamond Tool', 'Full Enchant Vanilla Iron Armor', '10 Golden Apple', '64 Experience Bottle', '64 Steak'] },
-  { id: 'kit-legendary', name: '🟠 Legendary Kit', wa: 'Legendary Kit', price: 'Rp 40.000', enc: 'Full Vanilla Enchant', items: ['Full Enchant Vanilla Diamond Tool & Armor', '30 Golden Apple', '64 Experience Bottle', '64 Steak'] },
-  { id: 'kit-aqua', name: '🔵 Aqua Kit', wa: 'Aqua Kit', price: 'Rp 60.000', enc: 'Full Vanilla Enchant', items: ['Full Enchant Vanilla Netherite Tool', 'Full Enchant Vanilla Diamond Armor', '50 Golden Apple', '64 Experience Bottle', '64 Steak'] },
-  { id: 'kit-mythic', name: '🔴 Mythic Kit', wa: 'Mythic Kit', price: 'Rp 80.000', enc: 'Full Vanilla Enchant', wide: true, items: ['Full Enchant Vanilla Netherite Tool & Armor', '128 Golden Apple', '128 Experience Bottle', '64 Steak'] },
-  { id: 'kit-secret', name: '🟣 Secret Kit', wa: 'Secret Kit', price: 'Rp 100.000', enc: '+ Custom Enchant', wide: true, items: ['Custom Enchant + Full Enchant Vanilla Netherite Tool & Armor', '128 Golden Apple', '128 Experience Bottle', '64 Steak'] },
-  { id: 'kit-brainrot', name: '🧠 Brainrot Kit', wa: 'Brainrot Kit', price: 'Rp 150.000', enc: '+ Custom Enchant terlengkap', wide: true, items: ['Semua isi Secret Kit', 'Custom Enchant + Full Enchant Bow, Elytra, Mace, Trident', '128 Golden Apple', '128 Experience Bottle'] }
+  { id: 'kit-basic', name: 'Basic Kit', wa: 'Basic Kit', price: 'Rp 20.000', enc: 'Full Vanilla Enchant', items: ['Full Enchant Vanilla Iron Tool & Armor', 'Full Enchant Shield', '5 Golden Apple', '64 Experience Bottle', '64 Steak'] },
+  { id: 'kit-epic', name: 'Epic Kit', wa: 'Epic Kit', price: 'Rp 30.000', enc: 'Full Vanilla Enchant', items: ['Full Enchant Vanilla Diamond Tool', 'Full Enchant Vanilla Iron Armor', '10 Golden Apple', '64 Experience Bottle', '64 Steak'] },
+  { id: 'kit-legendary', name: 'Legendary Kit', wa: 'Legendary Kit', price: 'Rp 40.000', enc: 'Full Vanilla Enchant', items: ['Full Enchant Vanilla Diamond Tool & Armor', '30 Golden Apple', '64 Experience Bottle', '64 Steak'] },
+  { id: 'kit-aqua', name: 'Aqua Kit', wa: 'Aqua Kit', price: 'Rp 60.000', enc: 'Full Vanilla Enchant', items: ['Full Enchant Vanilla Netherite Tool', 'Full Enchant Vanilla Diamond Armor', '50 Golden Apple', '64 Experience Bottle', '64 Steak'] },
+  { id: 'kit-mythic', name: 'Mythic Kit', wa: 'Mythic Kit', price: 'Rp 80.000', enc: 'Full Vanilla Enchant', wide: true, items: ['Full Enchant Vanilla Netherite Tool & Armor', '128 Golden Apple', '128 Experience Bottle', '64 Steak'] },
+  { id: 'kit-secret', name: 'Secret Kit', wa: 'Secret Kit', price: 'Rp 100.000', enc: '+ Custom Enchant', wide: true, items: ['Custom Enchant + Full Enchant Vanilla Netherite Tool & Armor', '128 Golden Apple', '128 Experience Bottle', '64 Steak'] },
+  { id: 'kit-brainrot', name: 'Brainrot Kit', wa: 'Brainrot Kit', price: 'Rp 150.000', enc: '+ Custom Enchant terlengkap', wide: true, items: ['Semua isi Secret Kit', 'Custom Enchant + Full Enchant Bow, Elytra, Mace, Trident', '128 Golden Apple', '128 Experience Bottle'] }
 ];
 
 const FLY = [
@@ -67,53 +67,18 @@ const FLY = [
   { id: 'fly-v3', name: 'Fly v3', price: 'Rp 150.000', desc: 'Terbang bebas seperti mode kreatif, ke segala arah dengan kecepatan penuh.' }
 ];
 
-const PARTICLES = [
-  {
-    group: 'Standar',
-    items: [
-      { id: 'particle-normal', name: 'Normal', price: 'Rp 50.000', desc: 'Partikel aktif terus di sekitar tubuh.' },
-      { id: 'particle-feet', name: 'Feet', price: 'Rp 25.000', desc: 'Partikel muncul di kaki setiap langkah. Terlihat natural di tanah, pasir, atau salju.' },
-      { id: 'particle-move', name: 'Move', price: 'Rp 30.000', desc: 'Jejak yang mengikuti langkahmu. Sederhana, tapi terlihat jelas saat berjalan.' },
-      { id: 'particle-trail', name: 'Trail', price: 'Rp 40.000', desc: 'Jejak panjang di belakang pemain saat berlari. Lebih dramatis dari Move, cocok untuk PvP atau parkour.' }
-    ]
-  },
-  {
-    group: 'Premium',
-    items: [
-      { id: 'particle-halo', name: 'Halo', price: 'Rp 60.000', desc: 'Lingkaran partikel di atas kepala. Terlihat dari jauh dan memberi kesan elite di keramaian.' },
-      { id: 'particle-overhead', name: 'Overhead', price: 'Rp 65.000', desc: 'Partikel seperti mahkota di atas kepala. Statis, tapi selalu terlihat oleh pemain di sekitar.' },
-      { id: 'particle-orbit', name: 'Orbit', price: 'Rp 70.000', desc: 'Partikel berputar mengelilingi badan seperti planet. Pilihan menengah yang cukup mencolok.' },
-      { id: 'particle-spin', name: 'Spin', price: 'Rp 75.000', desc: 'Partikel berputar cepat mengelilingi pemain. Lebih intens dari Orbit.' },
-      { id: 'particle-spiral', name: 'Spiral', price: 'Rp 80.000', desc: 'Partikel berputar spiral ke atas dan ke bawah. Artistik dan tidak pasaran.' },
-      { id: 'particle-rings', name: 'Rings', price: 'Rp 90.000', desc: 'Cincin partikel horizontal yang berputar di sekitar tubuh, seperti shield energi.' }
-    ]
-  },
-  {
-    group: 'Sultan',
-    items: [
-      { id: 'particle-beam', name: 'Beam', price: 'Rp 100.000', desc: 'Sinar lurus ke atas dari tubuh seperti tiang cahaya. Terlihat dari jarak jauh.' },
-      { id: 'particle-sphere', name: 'Sphere', price: 'Rp 100.000', desc: 'Bola partikel menyelimuti seluruh tubuh. Terlihat seperti bubble energi.' },
-      { id: 'particle-companion', name: 'Companion', price: 'Rp 100.000', desc: 'Partikel mengikuti seperti hewan peliharaan kecil.' },
-      { id: 'particle-whirlwind', name: 'Whirlwind', price: 'Rp 100.000', desc: 'Angin puyuh partikel berputar kencang di sekitar pemain. Paling ramai.' },
-      { id: 'particle-vortex', name: 'Vortex', price: 'Rp 100.000', desc: 'Pusaran besar di sekitar pemain. Lebih luas dari Whirlwind.' },
-      { id: 'particle-wings', name: 'Wings', price: 'Rp 100.000', desc: 'Sayap partikel di punggung. Terlihat jelas saat berjalan atau terbang.' }
-    ]
-  }
-];
-
 const ACCESSORIES = [
   { name: 'Custom Hat', desc: 'Topi yang bisa di-request sesuai permintaanmu. Terlihat oleh pemain di sekitarmu.' },
   { name: 'Wing', desc: 'Sayap eksklusif dengan desain kustom pilihanmu sendiri.' }
 ];
 
 const MISC = [
-  { id: 'misc-vip-coin', name: 'VIP Coin', wa: 'VIP Coin', price: 'Rp 5.000 = 30.000 Coin', badge: 'ONE TIME CLAIM', desc: 'Coin in-game untuk fitur server Kita Network. Langsung masuk ke akun, tanpa masa kadaluarsa.' },
-  { id: 'misc-shard', name: 'Shard', wa: 'Shard', price: 'Rp 1.000 / Shard', badge: 'ONE TIME CLAIM', desc: 'Mata uang premium untuk item eksklusif dan fitur spesial di server.' },
-  { id: 'misc-sethome', name: 'Tambah /sethome', wa: 'Tambah /sethome', price: 'Rp 3.000 / slot', badge: 'PERMANENT', desc: 'Menambah 1 slot /sethome permanen di luar batas rank. Bisa dibeli berkali-kali.' },
-  { id: 'misc-role', name: 'Custom Role', wa: 'Custom Role', price: 'Rp 10.000 / role', badge: 'PERMANENT', desc: 'Role permanen dengan nama pilihanmu sendiri. Tampil beda dari pemain lain.' }
+  { id: 'misc-vip-coin', name: 'VIP Coin', wa: 'VIP Coin', price: 'Rp 5.000 / 30.000 Coin', unitPrice: 5000, maxQty: 999, qty: true, kind: 'misc', badge: 'ONE TIME CLAIM', desc: 'Coin in-game untuk fitur server Kita Network. Langsung masuk ke akun, tanpa masa kadaluarsa.' },
+  { id: 'misc-shard', name: 'Shard', wa: 'Shard', price: 'Rp 1.000 / 5 shard', unitPrice: 1000, maxQty: 999, qty: true, kind: 'misc', badge: 'ONE TIME CLAIM', desc: 'Mata uang premium untuk item eksklusif dan fitur spesial di server. Setiap paket berisi 5 shard.' },
+  { id: 'misc-sethome', name: 'Tambah /sethome', wa: 'Tambah /sethome', price: 'Rp 3.000 / slot', unitPrice: 3000, maxQty: 999, qty: true, kind: 'misc', badge: 'PERMANENT', desc: 'Menambah 1 slot /sethome permanen di luar batas rank. Bisa dibeli berkali-kali.' },
+  { id: 'misc-aura-slot', name: 'Tambah Slot Aura', wa: 'Tambah Slot Aura', price: 'Rp 20.000 / slot', unitPrice: 20000, maxQty: 999, qty: true, kind: 'misc', badge: 'PERMANENT', desc: 'Menambah 1 slot aura permanen di luar kuota rank, untuk mengaktifkan effect dan style pilihanmu lewat /aura. Bisa dibeli berkali-kali.' },
+  { id: 'misc-role', name: 'Custom Role', wa: 'Custom Role', price: 'Rp 10.000 / role', unitPrice: 10000, maxQty: 999, qty: true, kind: 'misc', badge: 'PERMANENT', desc: 'Role permanen dengan nama pilihanmu sendiri. Tampil beda dari pemain lain.' }
 ];
-
-const PEB = ['angry_villager', 'ash', 'block_crumble', 'bubble_column_up', 'campfire_cosy_smoke', 'campfire_signal_smoke', 'cherry_leaves', 'composter', 'copper_fire_flame', 'crimson_spore', 'crit', 'damage_indicator', 'dolphin', 'dragon_breath', 'dripping_obsidian_tear', 'electric_spark', 'enchant', 'enchanted_hit', 'end_rod', 'entity_effect', 'explosion_emitter', 'falling_honey', 'falling_nectar', 'falling_spore_blossom', 'firefly', 'firework', 'fishing', 'glow', 'glow_squid_ink', 'gust', 'gust_emitter_large', 'gust_emitter_small', 'happy_villager', 'heart', 'infested', 'instant_effect', 'item_slime', 'item_snowball', 'landing_honey', 'landing_obsidian_tear', 'lava', 'mycelium', 'nautilus', 'note', 'ominous_spawning', 'poof', 'portal', 'raid_omen', 'scrape', 'sculk_charge', 'sculk_charge_pop', 'sculk_soul', 'shriek', 'small_gust', 'sneeze', 'snowflake', 'sonic_boom', 'soul_fire_flame', 'spore_blossom_air', 'squid_ink', 'sweep_attack', 'tinted_leaves', 'totem_of_undying', 'trial_omen', 'trial_spawner_detection', 'trial_spawner_detection_ominous', 'vault_connection', 'warped_spore', 'wax_off', 'wax_on', 'witch'];
 
 /* ------------------------------------------------------------
    Helper
@@ -138,8 +103,41 @@ function cleanName(raw) {
     .trim();
 }
 
+function formatNumber(value) {
+  return new Intl.NumberFormat('id-ID').format(value);
+}
+
+function formatRupiah(value) {
+  return 'Rp ' + formatNumber(value);
+}
+
+function totalText(item, qty) {
+  const total = formatRupiah(item.unitPrice * qty);
+  if (item.id === 'misc-vip-coin') {
+    return total + ' · ' + formatNumber(30000 * qty) + ' Coin';
+  }
+  if (item.id === 'misc-shard') {
+    return total + ' · ' + formatNumber(5 * qty) + ' shard';
+  }
+  return total;
+}
+
+function purchaseLabel(item, qty) {
+  if (item.kind === 'ability') {
+    return item.label + ' Level ' + qty;
+  }
+  if (item.id === 'misc-vip-coin') {
+    return item.label + ' x' + qty + ' (' + formatNumber(30000 * qty) + ' Coin)';
+  }
+  if (item.id === 'misc-shard') {
+    return item.label + ' x' + qty + ' (' + formatNumber(5 * qty) + ' shard)';
+  }
+  return item.label + ' x' + qty;
+}
+
 RANKS.forEach((rank) => {
-  rank.id = 'rank-' + slug(rank.name);
+  rank.slug = slug(rank.name);
+  rank.id = 'rank-' + rank.slug;
   rank.label = 'Rank ' + rank.name;
   CATALOG.set(rank.id, rank);
 });
@@ -157,13 +155,6 @@ KITS.forEach((item) => {
 FLY.forEach((item) => {
   item.label = item.name;
   CATALOG.set(item.id, item);
-});
-
-PARTICLES.forEach((group) => {
-  group.items.forEach((item) => {
-    item.label = 'Partikel ' + item.name;
-    CATALOG.set(item.id, item);
-  });
 });
 
 MISC.forEach((item) => {
@@ -184,14 +175,22 @@ function rankMarkup(rank, index) {
 
   return `
     <article class="${classes.join(' ')}">
+      <div class="sale-badges" aria-label="Promo New Year Sale 20% off">
+        <span class="sale-badge sale-main">NEW YEAR SALE</span>
+        <span class="sale-badge sale-off">20% OFF</span>
+      </div>
       <div class="rank-top">
         <span class="idx" aria-hidden="true">${pad2(index)}</span>
-        <h4 class="rank-name">${rank.name}</h4>
+        <div class="rank-title">
+          <img class="rank-icon" src="ranks/${rank.slug}.png" alt="" aria-hidden="true">
+          <h4 class="rank-name">${rank.name}</h4>
+        </div>
         <span class="rank-meta">
           <span class="tag">Permanent</span>
         </span>
         <div class="rank-act">
           <div class="price">
+            <span class="price-old">${rank.originalPrice}</span>
             <span class="price-now">${rank.price}</span>
           </div>
           <button type="button" class="buy" data-id="${rank.id}" aria-label="Beli Rank ${esc(rank.name)} ${rank.price}">Beli</button>
@@ -208,12 +207,34 @@ function renderRankGroup(targetId, ranks, startIndex) {
 }
 
 const coreRanks = RANKS.filter((rank) => rank.tier === 'core');
-
 renderRankGroup('rank-core', coreRanks, 1);
 renderRankGroup('rank-peak', RANKS.filter((rank) => rank.tier === 'peak'), coreRanks.length + 1);
 
 function entryMarkup(item, options = {}) {
   const badge = options.badge ? `<span class="tag">${options.badge}</span>` : '';
+  if (item.qty) {
+    const max = item.maxQty || 999;
+    return `
+      <article class="entry entry-qty">
+        <div class="entry-main">
+          <h3 class="entry-name">${item.name}</h3>
+          <p class="entry-desc">${item.desc}</p>
+        </div>
+        <div class="entry-act">
+          ${badge}
+          <span class="unit-price">${item.price}${options.note ? `<span class="unit"> · ${options.note}</span>` : ''}</span>
+          <div class="qty-row">
+            <div class="qty-control" data-qty-for="${item.id}">
+              <button type="button" class="qty-btn" data-qty-action="minus" aria-label="Kurangi jumlah ${esc(item.name)}">−</button>
+              <input class="qty-input" type="number" inputmode="numeric" min="1" max="${max}" step="1" value="1" aria-label="Jumlah ${esc(item.name)}" data-qty-input="${item.id}">
+              <button type="button" class="qty-btn" data-qty-action="plus" aria-label="Tambah jumlah ${esc(item.name)}">+</button>
+            </div>
+            <span class="price-now qty-total" data-total-for="${item.id}" aria-live="polite">${totalText(item, 1)}</span>
+          </div>
+          <button type="button" class="buy" data-id="${item.id}" data-qty="1" aria-label="Beli ${esc(item.label)}">Beli</button>
+        </div>
+      </article>`;
+  }
   return `
     <article class="entry">
       <div class="entry-main">
@@ -254,25 +275,103 @@ document.getElementById('fly-body').innerHTML = FLY.map((fly) => `
     <td class="col-act"><button type="button" class="buy" data-id="${fly.id}" aria-label="Beli ${fly.name} ${fly.price}">Beli</button></td>
   </tr>`).join('');
 
-document.getElementById('peb-grid').innerHTML = PEB.map((name) => `<span>${name}</span>`).join('');
-document.getElementById('peb-count').textContent = PEB.length;
-
-PARTICLES.forEach((group) => {
-  const target = document.getElementById('particle-' + slug(group.group));
-  if (!target) return;
-  target.innerHTML = group.items.map((item) => entryMarkup(item, { badge: 'Permanent' })).join('');
-});
-
-document.getElementById('aksesoris-list').innerHTML = ACCESSORIES.map((item) => `
-  <div class="soon-item">
-    <h3>${item.name}</h3>
-    <p>${item.desc}</p>
-    <span class="tag">Segera hadir</span>
-  </div>`).join('');
-
 document.getElementById('misc-list').innerHTML = MISC
   .map((item) => entryMarkup(item, { badge: item.badge }))
   .join('');
+
+/* ------------------------------------------------------------
+   Quantity control
+   ------------------------------------------------------------ */
+
+function clampQty(value, max) {
+  const parsed = parseInt(value, 10);
+  if (Number.isNaN(parsed)) return 1;
+  return Math.min(Math.max(parsed, 1), max);
+}
+
+function syncQty(itemId, value) {
+  const item = CATALOG.get(itemId);
+  if (!item || !item.qty) return;
+  const max = item.maxQty || 999;
+  const qty = clampQty(value, max);
+  const input = document.querySelector(`[data-qty-input="${itemId}"]`);
+  const total = document.querySelector(`[data-total-for="${itemId}"]`);
+  const buy = document.querySelector(`button.buy[data-id="${itemId}"]`);
+  if (input) input.value = String(qty);
+  if (total) total.textContent = totalText(item, qty);
+  if (buy) {
+    buy.dataset.qty = String(qty);
+    const price = formatRupiah(item.unitPrice * qty);
+    buy.setAttribute('aria-label', `Beli ${item.label} ${purchaseLabel(item, qty).replace(item.label, '').trim()} ${price}`);
+  }
+  const control = document.querySelector(`[data-qty-for="${itemId}"]`);
+  if (control) {
+    const minus = control.querySelector('[data-qty-action="minus"]');
+    const plus = control.querySelector('[data-qty-action="plus"]');
+    if (minus) minus.disabled = qty <= 1;
+    if (plus) plus.disabled = qty >= max;
+  }
+}
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('.qty-btn');
+  if (button) {
+    const control = button.closest('[data-qty-for]');
+    if (!control) return;
+    const itemId = control.dataset.qtyFor;
+    const item = CATALOG.get(itemId);
+    if (!item) return;
+    const input = control.querySelector('.qty-input');
+    const current = clampQty(input ? input.value : 1, item.maxQty || 999);
+    const next = button.dataset.qtyAction === 'plus' ? current + 1 : current - 1;
+    syncQty(itemId, next);
+    return;
+  }
+
+  const buyButton = event.target.closest('button.buy');
+  if (!buyButton) return;
+
+  const item = CATALOG.get(buyButton.dataset.id);
+  if (!item) return;
+
+  let purchase = item;
+  if (item.qty) {
+    const qty = clampQty(buyButton.dataset.qty || 1, item.maxQty || 999);
+    purchase = {
+      label: purchaseLabel(item, qty),
+      price: formatRupiah(item.unitPrice * qty)
+    };
+  }
+
+  if (isComplete()) {
+    openWhatsApp(buildWaLink(purchase));
+    return;
+  }
+
+  pending = purchase;
+  openDialog('checkout');
+});
+
+document.addEventListener('input', (event) => {
+  const input = event.target.closest('.qty-input');
+  if (!input) return;
+  const itemId = input.dataset.qtyInput;
+  const item = CATALOG.get(itemId);
+  if (!item) return;
+  if (input.value.trim() === '') return;
+  const qty = clampQty(input.value, item.maxQty || 999);
+  syncQty(itemId, qty);
+});
+
+document.addEventListener('change', (event) => {
+  const input = event.target.closest('.qty-input');
+  if (!input) return;
+  syncQty(input.dataset.qtyInput, input.value);
+});
+
+document.querySelectorAll('.qty-control').forEach((control) => {
+  syncQty(control.dataset.qtyFor, 1);
+});
 
 /* ------------------------------------------------------------
    Form pembeli
@@ -385,22 +484,6 @@ function openWhatsApp(url) {
   }
 }
 
-document.addEventListener('click', (event) => {
-  const button = event.target.closest('button.buy');
-  if (!button) return;
-
-  const item = CATALOG.get(button.dataset.id);
-  if (!item) return;
-
-  if (isComplete()) {
-    openWhatsApp(buildWaLink(item));
-    return;
-  }
-
-  pending = item;
-  openDialog('checkout');
-});
-
 editBtn.addEventListener('click', () => {
   pending = null;
   openDialog('edit');
@@ -461,3 +544,30 @@ form.addEventListener('submit', (event) => {
 });
 
 updateBuyerStatus();
+
+/* ------------------------------------------------------------
+   Navigasi mobile
+   ------------------------------------------------------------ */
+
+const navToggle = document.querySelector('.nav-toggle');
+const navPill = document.getElementById('store-nav');
+
+if (navToggle && navPill) {
+  navToggle.addEventListener('click', () => {
+    const open = navPill.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  navPill.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navPill.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navPill.classList.contains('is-open')) {
+      navPill.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.focus();
+    }
+  });
+}

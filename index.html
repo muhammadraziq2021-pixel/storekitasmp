@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kita Network VIP Store</title>
-<meta name="description" content="Katalog VIP Kita Network: rank, kit, fly, partikel, dan currency. Isi gamertag, bayar lewat QRIS, lanjut ke WhatsApp.">
+<meta name="description" content="Katalog VIP Kita Network: rank, kit, fly, ability, slot aura, dan currency. Isi gamertag, bayar lewat QRIS, lanjut ke WhatsApp.">
+<meta name="theme-color" content="#040506">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,25 +19,48 @@
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="#konten" aria-label="Kita Network VIP Store">
-      <span class="brand-mark"><img src="logo.png" width="44" height="44" alt="" onerror="this.parentNode.textContent='KN'"></span>
+      <span class="brand-mark"><img src="logo.png" width="36" height="36" alt=""></span>
       <span class="brand-text">
         <span class="brand-name">Kita Network</span>
         <span class="brand-sub">VIP Store</span>
       </span>
     </a>
 
-    <a class="ghost header-admin" href="https://wa.me/6281270551570" target="_blank" rel="noopener">Chat admin</a>
+    <button type="button" class="nav-toggle" aria-controls="store-nav" aria-expanded="false">Menu</button>
+
+    <nav class="nav-pill" id="store-nav" aria-label="Navigasi utama">
+      <a href="#rank">Rank</a>
+      <a href="#ability">Ability</a>
+      <a href="#kit">Kit</a>
+      <a href="#fly">Fly</a>
+      <a href="#misc">MISC</a>
+      <a class="btn-primary nav-cta" href="https://wa.me/6281270551570" target="_blank" rel="noopener">Chat admin</a>
+    </nav>
   </div>
 </header>
 
 <main id="konten">
 
   <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <span class="hero-glow"></span>
+      <span class="hero-bar hero-bar-a"></span>
+      <span class="hero-bar hero-bar-b"></span>
+      <span class="hero-ring"></span>
+    </div>
     <div class="shell hero-grid">
       <div class="hero-lead">
-        <p class="kicker">Harga Rupiah · Pembayaran QRIS</p>
-        <h1><span class="h1-main">Kita Network</span><span class="h1-alt">VIP Store</span></h1>
-        <p class="hero-copy">Rank, kit, fly, partikel, dan currency untuk server Kita Network. Pilih item, isi gamertag, bayar lewat QRIS, lalu kirim bukti ke admin.</p>
+        <p class="eyebrow">Harga Rupiah · Pembayaran QRIS</p>
+        <div class="hero-title-row">
+          <h1><span class="h1-main">Kita Network</span><span class="h1-alt">VIP Store</span></h1>
+          <img class="hero-logo" src="logo-transparent.png" alt="Logo Kita Network" width="640" height="490">
+        </div>
+        <p class="hero-copy">Rank, ability, kit, fly, dan currency untuk server Kita Network. Pilih item, isi gamertag, bayar lewat QRIS, lalu kirim bukti ke admin.</p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="#rank">Lihat katalog</a>
+          <a class="btn-ghost" href="#cara-beli">Cara beli</a>
+        </div>
 
         <div class="buyer-status">
           <span class="bs-label">Data pembeli</span>
@@ -47,26 +71,28 @@
         <p class="hero-admin">Ada pertanyaan sebelum beli? <a href="https://wa.me/6281270551570" target="_blank" rel="noopener">Chat admin</a>.</p>
       </div>
 
-      <aside class="hero-side" aria-labelledby="steps-title">
-        <h2 class="steps-title" id="steps-title">Cara beli</h2>
+      <aside class="order-card key-card" id="cara-beli" aria-labelledby="steps-title">
+        <div class="order-card-head">
+          <span class="eyebrow">Alur pembelian</span>
+          <span class="mono">QRIS</span>
+        </div>
+        <h2 id="steps-title">Cara beli</h2>
         <ol class="steps">
           <li><span class="step-n">1</span><p>Pilih item di katalog.</p></li>
           <li><span class="step-n">2</span><p>Klik Beli, isi nama atau gamertag dan tipe Minecraft.</p></li>
           <li><span class="step-n">3</span><p>Buka gambar QRIS, bayar sesuai harga, simpan bukti.</p></li>
           <li><span class="step-n">4</span><p>Kirim pesan ke admin. Item, harga, gamertag, dan tipe sudah terisi otomatis.</p></li>
         </ol>
+        <p class="order-meta">Item dikirim langsung in-game · Data pembeli tidak disimpan di browser</p>
       </aside>
     </div>
   </section>
 
   <nav class="index-bar shell" aria-label="Kategori">
     <a href="#rank">Rank</a>
-    <a href="#banding">Perbandingan</a>
     <a href="#ability">Ability</a>
     <a href="#kit">Kit</a>
     <a href="#fly">Fly</a>
-    <a href="#partikel">Partikel</a>
-    <a href="#aksesoris">Aksesoris</a>
     <a href="#misc">MISC</a>
   </nav>
 
@@ -76,15 +102,15 @@
         <span class="sec-index">01</span>
         <div>
           <h2>Rank</h2>
-          <p class="sec-note">Semua rank sudah termasuk Title Exclusive, berlaku permanen, dan tetap ada di season selanjutnya.</p>
+          <p class="sec-note">Semua rank sudah termasuk Title Exclusive, berlaku permanen, dan tetap ada di season selanjutnya. Promo New Year Sale 20% OFF berlaku untuk semua rank.</p>
         </div>
       </div>
 
       <h3 class="group-head">Rank inti <span>Nova sampai Gargantua</span></h3>
-      <div id="rank-core"></div>
+      <div class="rank-grid" id="rank-core"></div>
 
       <h3 class="group-head">Rank puncak <span>Cosmic sampai Empyrean</span></h3>
-      <div id="rank-peak"></div>
+      <div class="rank-grid" id="rank-peak"></div>
     </div>
   </section>
 
@@ -99,40 +125,40 @@
       </div>
       <div class="table-scroll">
         <table class="cmp">
-          <caption>Benefit rank per rank</caption>
+          <caption class="sr-only">Benefit rank per rank</caption>
           <thead>
             <tr>
               <th scope="col">Benefit</th>
-              <th scope="col">Nova</th>
-              <th scope="col">Lunar</th>
-              <th scope="col">Astra</th>
-              <th scope="col">Solar</th>
-              <th scope="col">Athena</th>
-              <th scope="col">Stellar</th>
-              <th scope="col">Nexus</th>
-              <th scope="col">Nebula</th>
-              <th scope="col">Gargantua</th>
-              <th scope="col">Cosmic</th>
-              <th scope="col">Celestial</th>
-              <th scope="col">Quasar</th>
-              <th scope="col">Empyrean</th>
+              <th scope="col"><img class="th-icon" src="ranks/nova.png" alt=""><span>Nova</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/lunar.png" alt=""><span>Lunar</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/astra.png" alt=""><span>Astra</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/solar.png" alt=""><span>Solar</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/athena.png" alt=""><span>Athena</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/stellar.png" alt=""><span>Stellar</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/nexus.png" alt=""><span>Nexus</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/nebula.png" alt=""><span>Nebula</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/gargantua.png" alt=""><span>Gargantua</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/cosmic.png" alt=""><span>Cosmic</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/celestial.png" alt=""><span>Celestial</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/quasar.png" alt=""><span>Quasar</span></th>
+              <th scope="col"><img class="th-icon" src="ranks/empyrean.png" alt=""><span>Empyrean</span></th>
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row">❤️ Tambahan Hati</th><td>+2</td><td>+5</td><td>+7</td><td>+10</td><td>+15</td><td>+20</td><td>+25</td><td>+30</td><td>+35</td><td>+40</td><td>+50</td><td>+60</td><td>+70</td></tr>
-            <tr><th scope="row">🏠 /sethome</th><td>11</td><td>12</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td><td>90</td><td>90</td><td>90</td></tr>
-            <tr><th scope="row">💰 Sell Bonus</th><td class="dash">·</td><td>+20%</td><td>+30%</td><td>+40%</td><td>+40%</td><td>+50%</td><td>+50%</td><td>+60%</td><td>+65%</td><td>+70%</td><td>+80%</td><td>+90%</td><td>+120%</td></tr>
-            <tr><th scope="row">📈 Skill Multiplier</th><td class="dash">·</td><td>+20%</td><td>+30%</td><td>+40%</td><td>+40%</td><td>+50%</td><td>+50%</td><td>+60%</td><td>+65%</td><td>+70%</td><td>+80%</td><td>+90%</td><td>+120%</td></tr>
-            <tr><th scope="row">🎯 Free Skill</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>4</td><td>4</td></tr>
-            <tr><th scope="row">✈️ Fly</th><td class="dash">·</td><td class="dash">·</td><td>v1</td><td>v1</td><td>v1</td><td>v2</td><td>v2</td><td>v2</td><td>v3</td><td>v3</td><td>v3</td><td>v3</td><td>v3</td></tr>
-            <tr><th scope="row">🎒 Backpack</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td>3 Slot</td><td>5 Slot</td><td>8 Slot</td><td>10 Slot</td><td>15 Slot</td><td>20 Slot</td><td>30 Slot</td><td>50 Slot</td></tr>
-            <tr><th scope="row">📱 Portable Commands</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td>2</td><td>3</td><td>4</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
-            <tr><th scope="row">💊 /heal &amp; /feed</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
-            <tr><th scope="row">🔧 /repair</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
-            <tr><th scope="row">✏️ /nick, /ptime, /pweather</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">✔</td><td class="check">✔</td><td class="check">✔</td></tr>
-            <tr><th scope="row">✨ Bebas Pilih Partikel</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td>1</td><td>2</td><td>3</td></tr>
-            <tr><th scope="row">🎁 Claim Kit Bebas</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td>1</td><td>1</td><td>1</td></tr>
-            <tr><th scope="row">🎁 Daily Reward Tier</th><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td><td>4</td><td>4</td></tr>
+            <tr><th scope="row">Tambahan Hati</th><td>+2</td><td>+5</td><td>+7</td><td>+10</td><td>+15</td><td>+20</td><td>+25</td><td>+30</td><td>+35</td><td>+40</td><td>+50</td><td>+60</td><td>+70</td></tr>
+            <tr><th scope="row">/sethome</th><td>11</td><td>12</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td><td>90</td><td>90</td><td>90</td></tr>
+            <tr><th scope="row">Sell Bonus</th><td class="dash">·</td><td>+15%</td><td>+20%</td><td>+25%</td><td>+25%</td><td>+35%</td><td>+35%</td><td>+45%</td><td>+50%</td><td>+55%</td><td>+65%</td><td>+80%</td><td>+90%</td></tr>
+            <tr><th scope="row">Skill Multiplier</th><td class="dash">·</td><td>+15%</td><td>+20%</td><td>+25%</td><td>+25%</td><td>+30%</td><td>+30%</td><td>+35%</td><td>+40%</td><td>+45%</td><td>+50%</td><td>+60%</td><td>+75%</td></tr>
+            <tr><th scope="row">Free Skill</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>4</td><td>4</td></tr>
+            <tr><th scope="row">Fly</th><td class="dash">·</td><td class="dash">·</td><td>v1</td><td>v1</td><td>v1</td><td>v2</td><td>v2</td><td>v2</td><td>v3</td><td>v3</td><td>v3</td><td>v3</td><td>v3</td></tr>
+            <tr><th scope="row">Backpack</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td>3 Slot</td><td>5 Slot</td><td>10 Slot</td><td>10 Slot</td><td>15 Slot</td><td>20 Slot</td><td>30 Slot</td><td>50 Slot</td></tr>
+            <tr><th scope="row">Portable Commands</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td>2</td><td>3</td><td>4</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td><td>5</td></tr>
+            <tr><th scope="row">/heal &amp; /feed</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">Ada</td><td class="check">Ada</td><td class="check">Ada</td><td class="check">Ada</td><td class="check">Ada</td><td class="check">Ada</td></tr>
+            <tr><th scope="row">/repair</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">Ada</td><td class="check">Ada</td><td class="check">Ada</td></tr>
+            <tr><th scope="row">/nick, /ptime, /pweather</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="check">Ada</td><td class="check">Ada</td><td class="check">Ada</td></tr>
+            <tr><th scope="row">Bebas Pilih Aura</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+            <tr><th scope="row">Claim Kit Bebas</th><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td class="dash">·</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><th scope="row">Daily Reward Tier</th><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td><td>4</td><td>4</td></tr>
           </tbody>
         </table>
       </div>
@@ -145,7 +171,7 @@
         <span class="sec-index">03</span>
         <div>
           <h2>Ability</h2>
-          <p class="sec-note">Ability tambahan di luar bawaan rank. Bisa dibeli berkali-kali dan efeknya menumpuk.</p>
+          <p class="sec-note">Ability tambahan di luar bawaan rank. Pilih jumlah level dengan tombol minus, plus, atau ketik langsung. Batas level mengikuti server.</p>
         </div>
       </div>
       <div class="board" id="ability-grid"></div>
@@ -186,58 +212,16 @@
     </div>
   </section>
 
-  <section class="section" id="partikel">
+  <section class="section" id="misc">
     <div class="shell">
       <div class="sec-head">
         <span class="sec-index">06</span>
         <div>
-          <h2>Partikel</h2>
-          <p class="sec-note">Style partikel dibeli per tampilan dan berlaku permanen. Efek di bawah bisa dipilih sendiri setelah membeli.</p>
-        </div>
-      </div>
-
-      <details class="effects">
-        <summary><span>Lihat <span id="peb-count">semua</span> efek partikel yang bisa dipilih</span></summary>
-        <div class="effects-body">
-          <div class="effects-grid" id="peb-grid"></div>
-          <p class="effects-note">Beberapa efek bisa dikombinasikan dengan warna custom. Tanyakan admin untuk melihat preview langsung di server.</p>
-        </div>
-      </details>
-
-      <h3 class="group-head">Standar <span>Rp 15.000 sampai Rp 50.000</span></h3>
-      <div class="entry-list" id="particle-standar"></div>
-
-      <h3 class="group-head">Premium <span>Rp 60.000 sampai Rp 100.000</span></h3>
-      <div class="entry-list" id="particle-premium"></div>
-
-      <h3 class="group-head">Sultan <span>Rp 100.000</span></h3>
-      <div class="entry-list" id="particle-sultan"></div>
-    </div>
-  </section>
-
-  <section class="section" id="aksesoris">
-    <div class="shell">
-      <div class="sec-head">
-        <span class="sec-index">07</span>
-        <div>
-          <h2>Aksesoris</h2>
-          <p class="sec-note">Item kosmetik ini belum dijual. Halaman akan diperbarui kalau sudah siap.</p>
-        </div>
-      </div>
-      <div class="soon" id="aksesoris-list"></div>
-    </div>
-  </section>
-
-  <section class="section" id="misc">
-    <div class="shell">
-      <div class="sec-head">
-        <span class="sec-index">08</span>
-        <div>
           <h2>MISC</h2>
-          <p class="sec-note">Item dan layanan tambahan untuk server Kita Network.</p>
+          <p class="sec-note">Item dan layanan tambahan untuk server Kita Network. Pilih jumlah dengan tombol minus, plus, atau ketik angka langsung. Harga dihitung otomatis.</p>
         </div>
       </div>
-      <div class="entry-list" id="misc-list"></div>
+      <div class="board" id="misc-list"></div>
     </div>
   </section>
 
@@ -255,7 +239,7 @@
         <a class="ghost" href="#konten">Kembali ke atas</a>
       </div>
     </div>
-    <p class="fine">Harga dalam Rupiah. Pembayaran lewat QRIS. Data pembeli hanya dipakai untuk menyusun pesan WhatsApp dan tidak disimpan di browser.</p>
+    <p class="footer-meta">kitamc.id | store.kitamc.id | QRIS</p>
   </div>
 </footer>
 

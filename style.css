@@ -584,10 +584,6 @@ h1 {
 
 .rank:hover { box-shadow: var(--shadow-key-hover); }
 
-.rank.is-peak {
-  background: linear-gradient(180deg, var(--ink), #0b0910);
-}
-
 .rank.is-inverted {
   border-color: rgba(195, 107, 255, .46);
   background: linear-gradient(180deg, var(--accent-tint), var(--ink) 72%);
